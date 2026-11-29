@@ -3,3 +3,7 @@ flask==3.1.3
 bandit
 gunicorn
 pytest
+# Pin packages with known HIGH vulnerabilities to patched versions.
+setuptools==78.1.1
+msgpack==1.2.3
+urllib3==2.8.0
