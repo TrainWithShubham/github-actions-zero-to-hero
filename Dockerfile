@@ -2,17 +2,16 @@ FROM python:3.13-slim
 
 WORKDIR /app
 
-# Apply current Debian security updates before installing application packages.
+# Install current security updates from the Debian repositories.
 RUN apt-get update \
     && apt-get upgrade -y \
     && rm -rf /var/lib/apt/lists/*
 
-COPY . .
+COPY requirements.txt .
 
-# Upgrade vulnerable Python packaging/runtime dependencies, then install the app.
-RUN pip install --no-cache-dir --upgrade pip setuptools \
-    && pip install --no-cache-dir -r requirements.txt \
-    && pip install --no-cache-dir --upgrade msgpack urllib3
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
 
 EXPOSE 80
 
