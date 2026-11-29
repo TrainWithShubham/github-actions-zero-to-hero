@@ -35,20 +35,19 @@ jobs:
       - name: Pull and start application
         uses: appleboy/ssh-action@v1.0.3
         env:
-          DOCKERHUB_USER: ${{ vars.DOCKERHUB_USER }}
           DOCKER_TAG: ${{ github.sha }}
           DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
         with:
           host: ${{ secrets.EC2_SSH_HOST }}
           username: ${{ secrets.EC2_SSH_USER }}
           key: ${{ secrets.EC2_SSH_PRIVATE_KEY }}
-          envs: DOCKERHUB_USER,DOCKER_TAG,DOCKERHUB_TOKEN
+          envs: DOCKER_TAG,DOCKERHUB_TOKEN
           script: |
             set -e
-            echo "$DOCKERHUB_TOKEN" | sudo docker login --username "$DOCKERHUB_USER" --password-stdin
+            echo "$DOCKERHUB_TOKEN" | sudo docker login --username "aaaaman" --password-stdin
             cd ~/devops
-            sudo -E env DOCKERHUB_USER="$DOCKERHUB_USER" DOCKER_TAG="$DOCKER_TAG" docker compose pull
-            sudo -E env DOCKERHUB_USER="$DOCKERHUB_USER" DOCKER_TAG="$DOCKER_TAG" docker compose up -d --remove-orphans
+            sudo env DOCKER_TAG="$DOCKER_TAG" docker compose pull
+            sudo env DOCKER_TAG="$DOCKER_TAG" docker compose up -d --remove-orphans
             sudo docker image prune -f
             for attempt in $(seq 1 12); do
               if curl --fail --silent http://127.0.0.1:8080/health; then
