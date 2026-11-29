@@ -2,7 +2,7 @@ FROM python:3.13-slim
 
 WORKDIR /app
 
-# Install current security updates from the Debian repositories.
+# Refresh package indexes and install the latest available Debian security updates.
 RUN apt-get update \
     && apt-get upgrade -y \
     && rm -rf /var/lib/apt/lists/*
@@ -15,4 +15,4 @@ COPY . .
 
 EXPOSE 80
 
-CMD ["gunicorn","--bind", "0.0.0.0:80", "app:app"]
+CMD ["gunicorn", "--bind", "0.0.0.0:80", "app:app"]
