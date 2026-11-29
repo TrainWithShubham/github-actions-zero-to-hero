@@ -24,3 +24,4 @@ jobs:
           severity: 'CRITICAL,HIGH'
           exit-code: '1'
           trivyignores: ${{ github.workspace }}/.trivyignore
+          version: v0.76.2
