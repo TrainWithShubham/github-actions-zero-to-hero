@@ -20,7 +20,7 @@ COPY requirements.txt .
 
 RUN python -m pip install --no-cache-dir --no-compile -r requirements.txt \
     && python -m pip check \
-    && python -c "import setuptools, msgpack, urllib3; print('Verified Python packages:', setuptools.__version__, msgpack.__version__, urllib3.__version__)" \
+    && python -c "import setuptools, msgpack, urllib3; v = tuple(int(p) for p in urllib3.__version__.split('.')[:2]); assert v >= (2, 8), 'CVE-2026-97687 requires urllib3 >= 2.8.0, found ' + urllib3.__version__; print('Verified Python packages:', setuptools.__version__, msgpack.__version__, urllib3.__version__)" \
     && python -m pip show urllib3 msgpack setuptools
 
 COPY . .

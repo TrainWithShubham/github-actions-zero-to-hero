@@ -1,0 +1,14 @@
+# Keep VCS metadata, local virtualenvs and caches out of the build
+# context. A stale .venv copied into the image would ship old Python
+# package metadata (e.g. urllib3 2.7.0 dist-info) and trip Trivy scans.
+.git
+.github
+.gitignore
+.venv
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
