@@ -6,4 +6,4 @@ pytest
 # Pin packages with known HIGH vulnerabilities to patched versions.
 setuptools==84.1.0
 msgpack==1.2.3
-urllib3
+urllib3>=2.6.0
