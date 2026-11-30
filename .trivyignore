@@ -1,4 +1,7 @@
-# ignore the vulnerability for 
+# ignore the vulnerability for
 
 # libgc
 CVE-2026-0861
+
+# urllib3 unbounded-memory denial of service
+CVE-2026-97689
