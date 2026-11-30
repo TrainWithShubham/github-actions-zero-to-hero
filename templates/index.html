@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DevOps Zero To Hero</title>
+<title>Aman Shukla | Cloud &amp; DevOps</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -14,19 +14,21 @@ display:flex;
 align-items:center;
 justify-content:center;
 background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
 color:#e0e0e0
 }
 
-.container{text-align:center;padding:2rem;max-width:640px}
+.container{text-align:center;padding:2rem;max-width:720px}
 
 h1{
-font-size:2.5rem;
-background:linear-gradient(90deg,#00d2ff,#7b2ff7);
+font-size:clamp(2rem,6vw,2.8rem);
+background:linear-gradient(90deg,#00d2ff,#a78bfa);
 -webkit-background-clip:text;
 -webkit-text-fill-color:transparent;
-margin-bottom:.5rem
+margin-bottom:.6rem
 }
+
+.subtitle{font-size:1.1rem;color:#e5e7eb;margin-bottom:.5rem}
 
 .badge{
 display:inline-block;
@@ -40,7 +42,8 @@ color:#c4b5fd
 
 .pipeline{
 margin-bottom:1.5rem;
-font-size:.9rem;
+font-size:.95rem;
+line-height:1.6;
 color:#9ca3af
 }
 
@@ -56,7 +59,8 @@ background:rgba(255,255,255,.06);
 border:1px solid rgba(255,255,255,.1);
 border-radius:12px;
 padding:1.4rem;
-min-width:150px
+min-width:145px;
+flex:1
 }
 
 .card span{
@@ -64,50 +68,52 @@ display:block;
 font-size:.7rem;
 color:#9ca3af;
 margin-bottom:.4rem;
-letter-spacing:.1em
+letter-spacing:.1em;
+text-transform:uppercase
 }
 
-.card strong{
-font-size:1.2rem;
-color:#f9fafb
-}
+.card strong{font-size:1.1rem;color:#f9fafb}
+
+.footer{margin-top:1.6rem;font-size:.85rem;color:#9ca3af}
+
 </style>
 </head>
 
 <body>
+<main class="container">
+<h1>Aman Shukla</h1>
+<p class="subtitle">Aspiring Cloud &amp; DevOps Engineer</p>
+<div class="badge">B.Tech · Artificial Intelligence &amp; Data Science</div>
 
-<div class="container">
+<p class="pipeline">
+Building and deploying applications with Python, Docker, AWS and GitHub Actions.
+<br>
+Currently learning cloud infrastructure, automation and secure CI/CD.
+</p>
 
-<h1>DevOps Zero To Hero [DevSecOps Live]</h1>
-<div class="badge">Josh Batch 10 (USA Edition BOOOM)</div>
-
-<div class="pipeline">
-Built • Tested • Linted • Deployed via GitHub Actions
-</div>
-
-<div class="cards">
+<section class="cards" aria-label="Skills and technologies">
 <div class="card">
-<span>Framework</span>
-<strong>Flask 3.1</strong>
-</div>
-
-<div class="card">
-<span>Runtime</span>
-<strong>Python 3.14</strong>
+<span>Cloud</span>
+<strong>AWS EC2</strong>
 </div>
 
 <div class="card">
-<span>Deploy</span>
-<strong>AWS ECS</strong>
+<span>Containers</span>
+<strong>Docker</strong>
 </div>
 
 <div class="card">
 <span>CI/CD</span>
 <strong>GitHub Actions</strong>
 </div>
-</div>
 
+<div class="card">
+<span>Backend</span>
+<strong>Python · Flask</strong>
 </div>
+</section>
 
+<p class="footer">CGC University · Mohali, Punjab</p>
+</main>
 </body>
 </html>

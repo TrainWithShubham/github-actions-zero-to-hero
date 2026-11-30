@@ -1,13 +1,11 @@
-# this is name of the workflow that will be displayed in the Actions Tab
 name: CICD
 
-# Manual click (deliver) workflow whenever user needs
 on:
-  workflow_dispatch: 
+  workflow_dispatch:
     inputs:
       environment:
-        description: This is the environment value where this workflow runs
-        default: 'dev'
+        description: Environment to deploy
+        default: dev
         required: true
         type: choice
         options:
@@ -16,29 +14,34 @@ on:
           - staging
 
 jobs:
-  # every job needs seperate runner, its called parallelism
-  code:
-    runs-on: ubuntu-latest
-    steps:
-      - name: checkout code
-        run: echo "COde Clone from GitHub"
+  code-quality:
+    uses: ./.github/workflows/code-quality.yml
+
+  secrets-scan:
+    uses: ./.github/workflows/secrets-scan.yml
+    secrets: inherit
+
+  dependency-scan:
+    uses: ./.github/workflows/dependency-scan.yml
+
+  docker-lint:
+    uses: ./.github/workflows/docker-lint.yml
+
+  tests:
+    uses: ./.github/workflows/tests.yml
+
   build:
-    needs: [code]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Build Docker Container
-        run: echo "Docker Container build"
-  test:
+    needs: [code-quality, secrets-scan, dependency-scan, docker-lint, tests]
+    uses: ./.github/workflows/docker-build-push.yml
+    secrets: inherit
+
+  image-scan:
     needs: [build]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Test the container
-        run: echo "Testing the container"
-        
+    uses: ./.github/workflows/image-scan.yml
+    secrets: inherit
+
   deploy:
-    if: inputs.environment == 'dev'
-    needs: [build,test]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploying the app
-        run: echo "Docker compose deployed the app"
+    needs: [image-scan]
+    if: inputs.environment == 'dev' || inputs.environment == 'prod'
+    uses: ./.github/workflows/deploy-to-server.yml
+    secrets: inherit

@@ -1,52 +1,62 @@
-# this will deploy the safe / secure / tested app to Prod server
 name: Deploy To Server
 
-on: 
-    workflow_call:
-
+on:
+  workflow_call:
 
 jobs:
-    deploy:
-        runs-on: ubuntu-latest
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Docker on EC2
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_SSH_HOST }}
+          username: ${{ secrets.EC2_SSH_USER }}
+          key: ${{ secrets.EC2_SSH_PRIVATE_KEY }}
+          script: |
+            set -e
+            sudo apt-get update
+            sudo apt-get install -y docker.io docker-compose-v2 curl
+            sudo systemctl enable --now docker
+            mkdir -p ~/devops
+
+      - name: Copy Docker Compose file
+        uses: appleboy/scp-action@v1
+        with:
+          host: ${{ secrets.EC2_SSH_HOST }}
+          username: ${{ secrets.EC2_SSH_USER }}
+          key: ${{ secrets.EC2_SSH_PRIVATE_KEY }}
+          source: docker-compose.yml
+          target: ~/devops
+
+      - name: Pull and start application
+        uses: appleboy/ssh-action@v1.0.3
         env:
-            DOCKERHUB_USER: ${{ vars.DOCKERHUB_USER }}
-            DOCKER_TAG: ${{ github.sha }}
-
-        steps:
-            - name: Checkout code
-              uses: actions/checkout@v4
-
-            - name: SSH to Prod server & create app folder
-              uses: appleboy/ssh-action@v1.0.3
-              with:
-                host: ${{ secrets.EC2_SSH_HOST }}
-                username: ${{ secrets.EC2_SSH_USER }}
-                key: ${{ secrets.EC2_SSH_PRIVATE_KEY }}
-                script: |
-                 echo "Installing required packages & folders"
-                 sudo apt-get update && sudo apt-get install docker.io docker-compose-v2 -y
-                 sudo usermod -aG docker $USER
-                 mkdir -p devops
-
-            - name: Copy the docker-compose file
-              uses: appleboy/scp-action@v1
-              with:
-                host: ${{ secrets.EC2_SSH_HOST }}
-                username: ${{ secrets.EC2_SSH_USER }}
-                key: ${{ secrets.EC2_SSH_PRIVATE_KEY }}
-                source: docker-compose.yml
-                target: ~/devops
-                
-            - name: SSH to Prod server & run the app
-              uses: appleboy/ssh-action@v1.0.3
-              with:
-                host: ${{ secrets.EC2_SSH_HOST }}
-                username: ${{ secrets.EC2_SSH_USER }}
-                key: ${{ secrets.EC2_SSH_PRIVATE_KEY }}
-                script: |
-                 echo "Running App"
-                
-                 export DOCKERHUB_USER=${{ vars.DOCKERHUB_USER }}
-                 export DOCKER_TAG=${{ github.sha }}
-                 echo ${{ secrets.DOCKERHUB_TOKEN }} | docker login --username ${{ vars.DOCKERHUB_USER }} --password-stdin
-                 cd ~/devops && docker compose down && docker compose up -d --build --force-recreate --pull always
+          DOCKER_TAG: ${{ github.sha }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        with:
+          host: ${{ secrets.EC2_SSH_HOST }}
+          username: ${{ secrets.EC2_SSH_USER }}
+          key: ${{ secrets.EC2_SSH_PRIVATE_KEY }}
+          envs: DOCKER_TAG,DOCKERHUB_TOKEN
+          script: |
+            set -e
+            echo "$DOCKERHUB_TOKEN" | sudo docker login --username "aaaaman" --password-stdin
+            cd ~/devops
+            sudo env DOCKER_TAG="$DOCKER_TAG" docker compose pull
+            sudo env DOCKER_TAG="$DOCKER_TAG" docker compose up -d --remove-orphans
+            sudo docker image prune -f
+            for attempt in $(seq 1 12); do
+              if curl --fail --silent http://127.0.0.1:8080/health; then
+                echo "Application health check passed"
+                exit 0
+              fi
+              sleep 5
+            done
+            echo "Application health check failed"
+            sudo docker compose ps
+            sudo docker compose logs --tail=100
+            exit 1

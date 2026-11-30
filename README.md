@@ -25,7 +25,7 @@ test_app.py             → Route tests (pytest)
 | 1 | [Hello](.github/workflows/hello.yml) | `workflow_dispatch`, `pull_request`, multiple jobs, runners, parallel execution | Your first workflow — runs echo commands across two jobs |
 | 2 | [CICD](.github/workflows/cicd.yml) | `workflow_dispatch` inputs, `type: choice`, `needs` (job dependencies), `if` conditionals | Simulates a CI/CD pipeline (code → build → test → deploy) with manual environment selection |
 | 3 | [Portfolio Deploy](.github/workflows/portfolio-deploy.yml) | `permissions`, pre-built actions (`checkout`, `configure-pages`, `deploy-pages`), environments, deployment URLs | Deploys a static site to GitHub Pages using official actions |
-| 4 | [Python Lint](.github/workflows/python-matrix.yml) | `strategy.matrix`, `fail-fast: false`, `actions/setup-python`, dependency install | Lints `app.py` with flake8 across Python 3.9–3.13 in parallel |
+| 4 | [Python Lint](.github/workflows/python-matrix.yml) | `strategy.matrix`, `fail-fast: false`, `actions/setup-python`, dependency install | Lints `app.py` with flake8 across Python 3.10–3.13 in parallel |
 | 5 | [Docker Build & Push](.github/workflows/docker-build-push.yml) | `workflow_call` (reusable workflow), `secrets`, `vars`, `docker/login-action`, `docker/build-push-action`, multi-tag images | Builds a Docker image and pushes to Docker Hub with branch, latest, and SHA tags |
 | 6 | [Deploy App](.github/workflows/deploy-app.yml) | `workflow_run` (chained workflows), `self-hosted` runners, `env` context, Docker Compose | Auto-deploys the Flask app on a self-hosted server after Docker image is pushed |
 
